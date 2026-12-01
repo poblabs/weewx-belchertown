@@ -419,7 +419,7 @@ The kind of chart. Default `line`. Common values: `line`, `spline` (smooth line)
     gapsize = 300
 ```
 
-A gap between two readings longer than this many **seconds** is drawn as a break in the line, so you can see when the station was offline. Default 300 (5 minutes).
+A gap between two readings longer than this many **seconds** is drawn as a break in the line, so you can see when the station was offline. Default 300 (5 minutes). It is never shorter than the spacing of the chart's points: your station's archive interval (with a 10-minute interval, `300` counts as `600`), or the chart's `aggregate_interval`.
 
 Set it to match how far apart the points on the chart are:
 

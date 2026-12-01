@@ -1724,6 +1724,16 @@ def max_archive_interval(manager):
     return _max_interval[1]
 
 
+def current_archive_interval(manager):
+    """The newest record's interval in minutes: what the station logs now, older history aside."""
+    try:
+        record = manager.getRecord(manager.lastGoodStamp())
+        return int(record["interval"]) if record and record.get("interval") else 0
+    except Exception as e:
+        logdbg("Could not read the current archive interval: %s" % e)
+        return 0
+
+
 def system_timezone():
     """The server's time zone name, such as America/New_York, or "" when it can't be told."""
     tz = os.environ.get("TZ", "").lstrip(":")
@@ -2139,13 +2149,19 @@ class HighchartsJsonGenerator(weewx.reportengine.ReportGenerator):
                 plottype = plot_options.get("type", "line")
                 output[chart_group][plotname]["options"]["type"] = plottype
 
-                # gapsize has to be in milliseconds. Take the graphs.conf value
-                # and multiply by 1000
-                gapsize = plot_options.get(
-                    "gapsize", 300
-                )  # Default to 5 minutes in millis
+                # Seconds in graphs.conf, milliseconds in the browser. Never shorter than the
+                # spacing of the points (archive interval, or the chart's aggregate_interval),
+                # or every pair of points counts as a gap and no line is drawn
+                gapsize = int(plot_options.get("gapsize", 300))
                 if gapsize:
-                    output[chart_group][plotname]["options"]["gapsize"] = int(gapsize) * 1000
+                    spacing = current_archive_interval(archive) * 60
+                    if plot_options.get("aggregate_type") and plot_options.get("aggregate_interval"):
+                        try:
+                            spacing = max(spacing, int(weeutil.weeutil.nominal_spans(plot_options["aggregate_interval"]) or 0))
+                        except (ValueError, TypeError):
+                            pass
+                    gapsize = max(gapsize, spacing)
+                    output[chart_group][plotname]["options"]["gapsize"] = gapsize * 1000
 
                 connectNulls = plot_options.get("connectNulls", "false")
                 output[chart_group][plotname]["options"]["connectNulls"] = connectNulls
