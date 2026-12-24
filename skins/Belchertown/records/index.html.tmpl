@@ -10,20 +10,21 @@
 #set $full = "time_records_page_full_date"
 #set $date = "time_records_page_month_day_year"
 ## Each record: label, then this year and all time as (value, timestamp, date format, date text, note)
+## str() reads the value now. Read later, it prints as a raw tag if weewx is shutting down by then
 #set $groups = []
 
 #set $items = []
-#silent $items.append({"label": $obs.label.records_high_temp, "y": ($year.outTemp.max, $year.outTemp.maxtime.raw, $full, "", ""), "a": ($alltime.outTemp.max, $alltime.outTemp.maxtime.raw, $full, "", "")})
-#silent $items.append({"label": $obs.label.records_low_temp, "y": ($year.outTemp.min, $year.outTemp.mintime.raw, $full, "", ""), "a": ($alltime.outTemp.min, $alltime.outTemp.mintime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_high_temp, "y": (str($year.outTemp.max), $year.outTemp.maxtime.raw, $full, "", ""), "a": (str($alltime.outTemp.max), $alltime.outTemp.maxtime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_low_temp, "y": (str($year.outTemp.min), $year.outTemp.mintime.raw, $full, "", ""), "a": (str($alltime.outTemp.min), $alltime.outTemp.mintime.raw, $full, "", "")})
 #if $year.appTemp.has_data and $alltime.appTemp.has_data
-#silent $items.append({"label": $obs.label.records_high_apptemp, "y": ($year.appTemp.max, $year.appTemp.maxtime.raw, $full, "", ""), "a": ($alltime.appTemp.max, $alltime.appTemp.maxtime.raw, $full, "", "")})
-#silent $items.append({"label": $obs.label.records_low_apptemp, "y": ($year.appTemp.min, $year.appTemp.mintime.raw, $full, "", ""), "a": ($alltime.appTemp.min, $alltime.appTemp.mintime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_high_apptemp, "y": (str($year.appTemp.max), $year.appTemp.maxtime.raw, $full, "", ""), "a": (str($alltime.appTemp.max), $alltime.appTemp.maxtime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_low_apptemp, "y": (str($year.appTemp.min), $year.appTemp.mintime.raw, $full, "", ""), "a": (str($alltime.appTemp.min), $alltime.appTemp.mintime.raw, $full, "", "")})
 #end if
 #if $year.heatindex.has_data and $alltime.heatindex.has_data
-#silent $items.append({"label": $obs.label.records_high_heatindex, "y": ($year.heatindex.max, $year.heatindex.maxtime.raw, $full, "", ""), "a": ($alltime.heatindex.max, $alltime.heatindex.maxtime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_high_heatindex, "y": (str($year.heatindex.max), $year.heatindex.maxtime.raw, $full, "", ""), "a": (str($alltime.heatindex.max), $alltime.heatindex.maxtime.raw, $full, "", "")})
 #end if
 #if $year.windchill.has_data and $alltime.windchill.has_data
-#silent $items.append({"label": $obs.label.records_low_windchill, "y": ($year.windchill.min, $year.windchill.mintime.raw, $full, "", ""), "a": ($alltime.windchill.min, $alltime.windchill.mintime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_low_windchill, "y": (str($year.windchill.min), $year.windchill.mintime.raw, $full, "", ""), "a": (str($alltime.windchill.min), $alltime.windchill.mintime.raw, $full, "", "")})
 #end if
 #set $t = " " + str($unit.label.outTemp).strip()
 ## $t and $date are arguments because a lambda can't see #set variables
@@ -34,12 +35,12 @@
 
 #set $items = []
 #if $year.windGust.has_data and $alltime.windGust.has_data
-#silent $items.append({"label": $obs.label.records_strongest_wind, "y": ($year.windGust.max, $year.windGust.maxtime.raw, $full, "", ""), "a": ($alltime.windGust.max, $alltime.windGust.maxtime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_strongest_wind, "y": (str($year.windGust.max), $year.windGust.maxtime.raw, $full, "", ""), "a": (str($alltime.windGust.max), $alltime.windGust.maxtime.raw, $full, "", "")})
 #end if
 ## weewx can only answer this from its daily summaries, which can fail when a new record arrives mid-report
 #try
 #if $year.windrun.has_data and $alltime.windrun.has_data
-#silent $items.append({"label": $obs.label.records_daily_windrun, "y": ($year.windrun.maxsum, $year.windrun.maxsumtime.raw, $date, "", ""), "a": ($alltime.windrun.maxsum, $alltime.windrun.maxsumtime.raw, $date, "", "")})
+#silent $items.append({"label": $obs.label.records_daily_windrun, "y": (str($year.windrun.maxsum), $year.windrun.maxsumtime.raw, $date, "", ""), "a": (str($alltime.windrun.maxsum), $alltime.windrun.maxsumtime.raw, $date, "", "")})
 #end if
 #except
 #pass
@@ -50,10 +51,10 @@
 #set $r = " " + str($unit.label.rain).strip()
 #silent $items.append({"label": $obs.label.records_highest_daily_rainfall, "y": (str($rainiest_day[1]) + $r, $rainiest_day[0], $date, "", ""), "a": (str($at_rainiest_day[1]) + $r, $at_rainiest_day[0], $date, "", "")})
 #if $year.rainRate.has_data and $alltime.rainRate.has_data
-#silent $items.append({"label": $obs.label.records_highest_daily_rainrate, "y": ($year.rainRate.max, $year.rainRate.maxtime.raw, $full, "", ""), "a": ($alltime.rainRate.max, $alltime.rainRate.maxtime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_highest_daily_rainrate, "y": (str($year.rainRate.max), $year.rainRate.maxtime.raw, $full, "", ""), "a": (str($alltime.rainRate.max), $alltime.rainRate.maxtime.raw, $full, "", "")})
 #end if
 #silent $items.append({"label": $obs.label.records_month_high_rainfall, "y": (str($year_rainiest_month[1]) + $r, None, "", $year_rainiest_month[0], ""), "a": (str($at_rainiest_month[1]) + $r, None, "", $at_rainiest_month[0], ""), "new": str($this_year) in str($at_rainiest_month[0])})
-#silent $items.append({"label": $obs.label.records_yearly_rainfall, "y": ($year.rain.sum, None, "", str($this_year), ""), "a": (str($at_rain_highest_year[1]) + $r, None, "", $at_rain_highest_year[0], ""), "new": str($at_rain_highest_year[0]) == str($this_year)})
+#silent $items.append({"label": $obs.label.records_yearly_rainfall, "y": (str($year.rain.sum), None, "", str($this_year), ""), "a": (str($at_rain_highest_year[1]) + $r, None, "", $at_rain_highest_year[0], ""), "new": str($at_rain_highest_year[0]) == str($this_year)})
 ## By the calendar, as a streak can cross a daylight saving change
 #set $streak_start = lambda streak: int((datetime.datetime.fromtimestamp(streak[1]) - datetime.timedelta(days=streak[0] - 1)).timestamp())
 #set $wet = $at_days_with_rain
@@ -66,28 +67,28 @@
 
 #set $items = []
 #if $year.outHumidity.has_data and $alltime.outHumidity.has_data
-#silent $items.append({"label": $obs.label.records_high_humidity, "y": ($year.outHumidity.max, $year.outHumidity.maxtime.raw, $full, "", ""), "a": ($alltime.outHumidity.max, $alltime.outHumidity.maxtime.raw, $full, "", "")})
-#silent $items.append({"label": $obs.label.records_lowest_humidity, "y": ($year.outHumidity.min, $year.outHumidity.mintime.raw, $full, "", ""), "a": ($alltime.outHumidity.min, $alltime.outHumidity.mintime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_high_humidity, "y": (str($year.outHumidity.max), $year.outHumidity.maxtime.raw, $full, "", ""), "a": (str($alltime.outHumidity.max), $alltime.outHumidity.maxtime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_lowest_humidity, "y": (str($year.outHumidity.min), $year.outHumidity.mintime.raw, $full, "", ""), "a": (str($alltime.outHumidity.min), $alltime.outHumidity.mintime.raw, $full, "", "")})
 #end if
 #if $year.dewpoint.has_data and $alltime.dewpoint.has_data
-#silent $items.append({"label": $obs.label.records_highest_dewpoint, "y": ($year.dewpoint.max, $year.dewpoint.maxtime.raw, $full, "", ""), "a": ($alltime.dewpoint.max, $alltime.dewpoint.maxtime.raw, $full, "", "")})
-#silent $items.append({"label": $obs.label.records_lowest_dewpoint, "y": ($year.dewpoint.min, $year.dewpoint.mintime.raw, $full, "", ""), "a": ($alltime.dewpoint.min, $alltime.dewpoint.mintime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_highest_dewpoint, "y": (str($year.dewpoint.max), $year.dewpoint.maxtime.raw, $full, "", ""), "a": (str($alltime.dewpoint.max), $alltime.dewpoint.maxtime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_lowest_dewpoint, "y": (str($year.dewpoint.min), $year.dewpoint.mintime.raw, $full, "", ""), "a": (str($alltime.dewpoint.min), $alltime.dewpoint.mintime.raw, $full, "", "")})
 #end if
 #silent $groups.append({"title": $obs.label.records_humidity_records, "icon": "wi-humidity", "items": $items})
 
 #set $items = []
 #if $year.barometer.has_data and $alltime.barometer.has_data
-#silent $items.append({"label": $obs.label.records_high_barometer, "y": ($year.barometer.max, $year.barometer.maxtime.raw, $full, "", ""), "a": ($alltime.barometer.max, $alltime.barometer.maxtime.raw, $full, "", "")})
-#silent $items.append({"label": $obs.label.records_low_barometer, "y": ($year.barometer.min, $year.barometer.mintime.raw, $full, "", ""), "a": ($alltime.barometer.min, $alltime.barometer.mintime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_high_barometer, "y": (str($year.barometer.max), $year.barometer.maxtime.raw, $full, "", ""), "a": (str($alltime.barometer.max), $alltime.barometer.maxtime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_low_barometer, "y": (str($year.barometer.min), $year.barometer.mintime.raw, $full, "", ""), "a": (str($alltime.barometer.min), $alltime.barometer.mintime.raw, $full, "", "")})
 #end if
 #silent $groups.append({"title": $obs.label.records_barometer_records, "icon": "wi-barometer", "items": $items})
 
 #set $items = []
 #if $year.radiation.has_data
-#silent $items.append({"label": $obs.label.records_high_solar_rad, "y": ($year.radiation.max, $year.radiation.maxtime.raw, $full, "", ""), "a": ($alltime.radiation.max, $alltime.radiation.maxtime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_high_solar_rad, "y": (str($year.radiation.max), $year.radiation.maxtime.raw, $full, "", ""), "a": (str($alltime.radiation.max), $alltime.radiation.maxtime.raw, $full, "", "")})
 #end if
 #if $year.UV.has_data
-#silent $items.append({"label": $obs.label.records_high_uv, "y": ($year.UV.max, $year.UV.maxtime.raw, $full, "", ""), "a": ($alltime.UV.max, $alltime.UV.maxtime.raw, $full, "", "")})
+#silent $items.append({"label": $obs.label.records_high_uv, "y": (str($year.UV.max), $year.UV.maxtime.raw, $full, "", ""), "a": (str($alltime.UV.max), $alltime.UV.maxtime.raw, $full, "", "")})
 #end if
 #if $items
 #silent $groups.append({"title": $obs.label.records_sun_records, "icon": "wi-day-sunny", "items": $items})
