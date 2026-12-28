@@ -3874,8 +3874,7 @@ class HighchartsJsonGenerator(weewx.reportengine.ReportGenerator):
         while x < len(windDir_list):
             # Only want to count the record if both windSpeed and windDir have a value
             if windSpeed_list[x] is not None and windDir_list[x] is not None:
-                # Count it, whatever its speed: the chart shows how often the
-                # wind blew from there, and the speed is in the color
+                # Count each record once; the speed is shown by the color
                 windrose_list[int((windDir_list[x] + 11.25) / 22.5) % 16] += 1
             x += 1
 
