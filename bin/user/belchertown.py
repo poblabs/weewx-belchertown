@@ -2864,6 +2864,11 @@ class HighchartsJsonGenerator(weewx.reportengine.ReportGenerator):
                 aggregate_type,
                 aggregate_interval,
             )
+            # No wind has no direction. weewx stores none, but imported records can have one, often 0 (north)
+            windDir_round_vt = [
+                None if speed == 0 else direction
+                for direction, speed in zip(windDir_round_vt, windSpeed_vt[0])
+            ]
             windSpeed_vt = self.converter.convert(windSpeed_vt)
             # Round as the site shows the speed: 3.9 mph is shown as 4, which is in the "4-7" band
             decimals = re.search(r"\.(\d+)f", self.skin_dict["Units"]["StringFormats"].get(windSpeed_vt[1], ""))
@@ -3052,43 +3057,43 @@ class HighchartsJsonGenerator(weewx.reportengine.ReportGenerator):
                 y = 0
                 while y < len(group_0_series_data):
                     group_0_series_data[y] = round(
-                        group_0_series_data[y] / wind_sum * 100
+                        group_0_series_data[y] / wind_sum * 100, 1
                     )
                     y += 1
                 y = 0
                 while y < len(group_1_series_data):
                     group_1_series_data[y] = round(
-                        group_1_series_data[y] / wind_sum * 100
+                        group_1_series_data[y] / wind_sum * 100, 1
                     )
                     y += 1
                 y = 0
                 while y < len(group_2_series_data):
                     group_2_series_data[y] = round(
-                        group_2_series_data[y] / wind_sum * 100
+                        group_2_series_data[y] / wind_sum * 100, 1
                     )
                     y += 1
                 y = 0
                 while y < len(group_3_series_data):
                     group_3_series_data[y] = round(
-                        group_3_series_data[y] / wind_sum * 100
+                        group_3_series_data[y] / wind_sum * 100, 1
                     )
                     y += 1
                 y = 0
                 while y < len(group_4_series_data):
                     group_4_series_data[y] = round(
-                        group_4_series_data[y] / wind_sum * 100
+                        group_4_series_data[y] / wind_sum * 100, 1
                     )
                     y += 1
                 y = 0
                 while y < len(group_5_series_data):
                     group_5_series_data[y] = round(
-                        group_5_series_data[y] / wind_sum * 100
+                        group_5_series_data[y] / wind_sum * 100, 1
                     )
                     y += 1
                 y = 0
                 while y < len(group_6_series_data):
                     group_6_series_data[y] = round(
-                        group_6_series_data[y] / wind_sum * 100
+                        group_6_series_data[y] / wind_sum * 100, 1
                     )
                     y += 1
 
@@ -3864,16 +3869,13 @@ class HighchartsJsonGenerator(weewx.reportengine.ReportGenerator):
         # Create windrose_list container and initialise to all 0s
         windrose_list = [0.0 for x in range(16)]
 
-        # Step through each windDir and add corresponding windSpeed to windrose_list
+        # Step through each windDir and count the record in its direction
         x = 0
         while x < len(windDir_list):
-            # Only want to add windSpeed if both windSpeed and windDir have a value
+            # Only want to count the record if both windSpeed and windDir have a value
             if windSpeed_list[x] is not None and windDir_list[x] is not None:
-                # Add the windSpeed value to the corresponding element of our
-                # windrose list
-                windrose_list[
-                    int((windDir_list[x] + 11.25) / 22.5) % 16
-                ] += windSpeed_list[x]
+                # Count each record once; the speed is shown by the color
+                windrose_list[int((windDir_list[x] + 11.25) / 22.5) % 16] += 1
             x += 1
 
         # Step through our windrose list and round all elements to 1 decimal place

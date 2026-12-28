@@ -473,7 +473,7 @@ function echarts_windrose(hc, info, theme) {
                 axisPointer: {type: "shadow"},
                 formatter: function(params) {
                     return [params.length ? params[0].name : ""].concat(params.map(function(p) {
-                        return echarts_dot(p.color) + p.seriesName + ": " + p.value + "%";
+                        return echarts_dot(p.color) + p.seriesName + ": " + wx_number_format(p.value, -1) + "%";
                     })).join("<br>");
                 }
             }),
