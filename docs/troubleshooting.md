@@ -31,7 +31,7 @@ Set `belchertown_debug = 0` again when you are done.
 
 ## The skin is slow after upgrading to weewx 5
 
-Belchertown expects the `wview_extended` database layout that weewx has used since version 4. A database created before weewx 4 may have no `appTemp` (apparent temperature) or `windrun` column. weewx 5 then works those values out from your archive records each time the site is built, which can take minutes on a long history. From the release after 3.2.3, the Records page leaves out the apparent temperature and wind run records when the column is missing.
+Belchertown expects the `wview_extended` database layout that weewx has used since version 4. A database created before weewx 4 may have no `appTemp` (apparent temperature) or `windrun` column. weewx 5 then works those values out from your archive records each time the site is built, which can take minutes on a long history. From the release after 3.2.3, the Records page leaves out the apparent temperature and wind run records when the column is missing, and `json/weewx_data.json` leaves out their week, month and year values.
 
 To see whether you have the columns, on a package install:
 

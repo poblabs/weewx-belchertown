@@ -244,7 +244,8 @@
             "min": "$week.outTemp.min",
             "mintime": "$week.outTemp.mintime"
         },
-        #if $week.appTemp.has_data
+        ## Without its own column, weewx works these out from every archive record: fine for a day, slow for longer
+        #if $in_database("appTemp") and $week.appTemp.has_data
         "appTemp": {
             "max": "$week.appTemp.max",
             "maxtime": "$week.appTemp.maxtime",
@@ -285,7 +286,7 @@
             "average": "$week.wind.avg",
             "vectordir": "$week.wind.vecdir",
             "vectoravg": "$week.wind.vecavg",
-            #if $week.windrun.has_data
+            #if $in_database("windrun") and $week.windrun.has_data
             "windrun_max": "$week.windrun.max",
             "windrun_maxtime": "$week.windrun.maxtime",
             "windrun_min": "$week.windrun.min",
@@ -323,7 +324,7 @@
             "min": "$month.outTemp.min",
             "mintime": "$month.outTemp.mintime"
         },
-        #if $month.appTemp.has_data
+        #if $in_database("appTemp") and $month.appTemp.has_data
         "appTemp": {
             "max": "$month.appTemp.max",
             "maxtime": "$month.appTemp.maxtime",
@@ -364,7 +365,7 @@
             "average": "$month.wind.avg",
             "vectordir": "$month.wind.vecdir",
             "vectoravg": "$month.wind.vecavg",
-            #if $month.windrun.has_data
+            #if $in_database("windrun") and $month.windrun.has_data
             "windrun_max": "$month.windrun.max",
             "windrun_maxtime": "$month.windrun.maxtime",
             "windrun_min": "$month.windrun.min",
@@ -402,7 +403,7 @@
             "min": "$year.outTemp.min",
             "mintime": "$year.outTemp.mintime"
         },
-        #if $year.appTemp.has_data
+        #if $in_database("appTemp") and $year.appTemp.has_data
         "appTemp": {
             "max": "$year.appTemp.max",
             "maxtime": "$year.appTemp.maxtime",
@@ -443,7 +444,7 @@
             "average": "$year.wind.avg",
             "vectordir": "$year.wind.vecdir",
             "vectoravg": "$year.wind.vecavg",
-            #if $year.windrun.has_data
+            #if $in_database("windrun") and $year.windrun.has_data
             "windrun_max": "$year.windrun.max",
             "windrun_maxtime": "$year.windrun.maxtime",
             "windrun_min": "$year.windrun.min",
