@@ -16,7 +16,8 @@
 #set $items = []
 #silent $items.append({"label": $obs.label.records_high_temp, "y": (str($year.outTemp.max), $year.outTemp.maxtime.raw, $full, "", ""), "a": (str($alltime.outTemp.max), $alltime.outTemp.maxtime.raw, $full, "", "")})
 #silent $items.append({"label": $obs.label.records_low_temp, "y": (str($year.outTemp.min), $year.outTemp.mintime.raw, $full, "", ""), "a": (str($alltime.outTemp.min), $alltime.outTemp.mintime.raw, $full, "", "")})
-#if $year.appTemp.has_data and $alltime.appTemp.has_data
+## Without its own column, weewx works out appTemp or windrun from every archive record, again for each tag
+#if $in_database("appTemp") and $year.appTemp.has_data and $alltime.appTemp.has_data
 #silent $items.append({"label": $obs.label.records_high_apptemp, "y": (str($year.appTemp.max), $year.appTemp.maxtime.raw, $full, "", ""), "a": (str($alltime.appTemp.max), $alltime.appTemp.maxtime.raw, $full, "", "")})
 #silent $items.append({"label": $obs.label.records_low_apptemp, "y": (str($year.appTemp.min), $year.appTemp.mintime.raw, $full, "", ""), "a": (str($alltime.appTemp.min), $alltime.appTemp.mintime.raw, $full, "", "")})
 #end if
@@ -39,7 +40,7 @@
 #end if
 ## weewx can only answer this from its daily summaries, which can fail when a new record arrives mid-report
 #try
-#if $year.windrun.has_data and $alltime.windrun.has_data
+#if $in_database("windrun") and $year.windrun.has_data and $alltime.windrun.has_data
 #silent $items.append({"label": $obs.label.records_daily_windrun, "y": (str($year.windrun.maxsum), $year.windrun.maxsumtime.raw, $date, "", ""), "a": (str($alltime.windrun.maxsum), $alltime.windrun.maxsumtime.raw, $date, "", "")})
 #end if
 #except

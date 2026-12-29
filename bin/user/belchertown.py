@@ -1613,6 +1613,7 @@ class getData(SearchList):
             "at_outTemp_range_min": at_outTemp_range_min,
             "rainiest_day": rainiest_day,
             "at_rainiest_day": at_rainiest_day,
+            "in_database": lambda obs: obs in wx_manager.sqlkeys,
             "year_rainiest_month": year_rainiest_month,
             "at_rainiest_month": at_rainiest_month,
             "at_rain_highest_year": at_rain_highest_year,

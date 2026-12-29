@@ -104,6 +104,8 @@ sudo nano about.inc
 
 Replace the welcome text with your own, save, and the page changes at the next report. There's no need to restart weewx. For the Records page, do the same with `records.inc.example` and `records.inc`. Upgrades never overwrite these files.
 
+If the Records page has no apparent temperature or wind run records, your database may be missing those columns: see [The skin is slow after upgrading to weewx 5](troubleshooting.md#the-skin-is-slow-after-upgrading-to-weewx-5).
+
 Plain text works, but a little HTML makes it look right: `<p>` around each paragraph, `<h2>` for a heading, `<ul>` and `<li>` for a list, `<a href="...">` for a link and `<img src="...">` for a picture. **weewx tags** fill in live facts about your station each time the page is built, such as `$station.hardware`, `$station.location`, `$station.altitude` or `$station.uptime.long_form`.
 
 ??? example "An About page to start from"

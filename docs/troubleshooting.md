@@ -31,7 +31,33 @@ Set `belchertown_debug = 0` again when you are done.
 
 ## The skin is slow after upgrading to weewx 5
 
-Belchertown expects the `wview-extended` database layout that weewx has used since version 4. A database created before weewx 4 may be missing `appTemp`, and weewx 5 then calculates it on the fly, which is slow. Back up your database, then add the column and fill it in with `weectl database add-column appTemp` and `weectl database calc-missing`. [Issue 924](https://github.com/poblabs/weewx-belchertown/issues/924) has the details.
+Belchertown expects the `wview_extended` database layout that weewx has used since version 4. A database created before weewx 4 may have no `appTemp` (apparent temperature) or `windrun` column. weewx 5 then works those values out from your archive records each time the site is built, which can take minutes on a long history. From the release after 3.2.3, the Records page leaves out the apparent temperature and wind run records when the column is missing.
+
+To see whether you have the columns, on a package install:
+
+```
+sudo sqlite3 /var/lib/weewx/weewx.sdb "PRAGMA table_info(archive)" | grep -E "appTemp|windrun"
+```
+
+You should see one line for each. If one is missing, add it and fill in the past:
+
+1. Stop weewx and back up your database: [Step 1](new-observations.md#step-1-back-up-your-database) of Adding a new observation.
+2. Add the missing columns. Skip the one you already have:
+
+    ```
+    sudo weectl database add-column appTemp --config=/etc/weewx/weewx.conf
+    sudo weectl database add-column windrun --config=/etc/weewx/weewx.conf
+    ```
+
+3. Fill in the past records. This can take a while on a long history, so let it finish:
+
+    ```
+    sudo weectl database calc-missing --config=/etc/weewx/weewx.conf
+    ```
+
+4. Start weewx again with `sudo systemctl start weewx`.
+
+At the next report the site builds faster, and the Records page shows the highest and lowest apparent temperature and the highest daily wind run. [Issue 924](https://github.com/poblabs/weewx-belchertown/issues/924) has more background.
 
 ## Questions
 
